@@ -1,7 +1,7 @@
 const c=document.getElementById('c'),x=c.getContext('2d');
 const calma=false; // animación siempre activa
 const colores=['#ffd582','#ff5c73','#7fe0b0','#8fc7ff','#ffffff'];
-let W,H,arbol=[],nieve=[],chispas=[],inicio=performance.now();
+let W,H,arbol=[],nieve=[],chispas=[],inicio=0;
 const azar=(a,b)=>a+Math.random()*(b-a);
 function medir(){
   const d=Math.min(devicePixelRatio||1,2);
@@ -31,7 +31,8 @@ function deseo(px,py){
 }
 function pintar(ahora){
   x.clearRect(0,0,W,H);
-  const seg=(ahora-inicio)/1000, giro=calma?0:seg*.35;
+  if(!inicio && !document.hidden) inicio=ahora;
+  const seg=inicio?(ahora-inicio)/1000:0, giro=calma?0:seg*.35;
   const alto=H*.46, arriba=H*.27, ancho=Math.min(W*.38,alto*.45);
   // luna, resplandor, nieve del suelo y regalos
   x.shadowColor='#fff3c4';x.shadowBlur=40;punto(W*.12,H*.07,18,'#fff3c4',1);x.shadowBlur=0;
@@ -46,7 +47,7 @@ function pintar(ahora){
     x.fillStyle='#ffe3a3';x.fillRect(gx+t/2-2,suelo-t+8,4,t);x.fillRect(gx,suelo-t/2+6,t,4);
   });
   if(!calma) for(let i=0;i<12;i++){const y=H-((seg*(18+i%4*7)+i*97)%(H+40));corazon((i*.618%1)*W+Math.sin(seg+i)*14,y,5+i%3*2,'#ff7d96',.55);}
-  const luz=calma?1:Math.min(seg/3.5,1);
+  const luz=Math.min(Math.max(seg-1,0)/5,1); // espera 1 s y se arma en 5 s
   x.globalAlpha=1;x.fillStyle='#8a5a3b';x.fillRect(W/2-9,arriba+alto,18,H*.035);
   for(const p of arbol){
     if(1-p.t>luz) continue; // se enciende de abajo hacia arriba
