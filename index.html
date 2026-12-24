@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz Navidad, Vanessa</title>
+<meta name="claude:search" content="Tarjeta navideña animada para Vanessa de parte de Ariel. Se enciende un árbol de luces, cae nieve, se lanzan destellos al tocar el cielo y se abre una carta.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Árbol de Navidad hecho de luces"></canvas>
+<!-- MÚSICA: copia tu canción en esta carpeta con el nombre musica.mp3 -->
+<audio id="cancion" src="musica.mp3" loop preload="auto"></audio>
+<button id="musica" aria-label="Poner o pausar música" aria-pressed="false"><i></i><i></i><i></i></button>
+<main>
+  <h1><small>Feliz Navidad</small>Vanessa</h1>
+  <div>
+    <p id="pista">Toca el cielo para encender un deseo</p>
+    <button id="abrir">Abrir mi carta</button>
+  </div>
+</main>
+<div id="velo" role="dialog" aria-modal="true" aria-label="Carta de Ariel">
+  <article>
+    <h2>Querida Vanessa:</h2>
+    <p>Te deseo la Nochebuena más linda, que la pases junto a tu familia, rodeada de abrazos, risas y todo el amor que mereces.</p>
+    <p>Cuando mires el cielo esta noche, busca la estrella más brillante y piensa que desde aquí también te estoy pensando. La distancia cambia el lugar, no el cariño.</p>
+    <p>Eres de esas personas que hacen bonita la vida, y hasta desde lejos logras sacarme una sonrisa.</p>
+    <p class="quiero">Te quiero mucho ❤</p>
+    <div class="firma">Ariel</div>
+    <button id="cerrar">Cerrar carta</button>
+  </article>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

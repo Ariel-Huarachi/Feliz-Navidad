@@ -1,0 +1,33 @@
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;
+--noche:#081a36;--alba:#1d3a6b;--oro:#ffd582;--baya:#c22f45;--nieve:#f5f8ff}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;height:100%}
+body{background:linear-gradient(var(--noche),var(--alba));color:var(--nieve);font-family:'Cormorant Garamond',Georgia,serif;overflow:hidden;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:manipulation}
+main{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:3vh 16px;pointer-events:none}
+h1{margin:0;font:400 clamp(3rem,min(15vw,11vh),6.5rem)/1.1 'Great Vibes',cursive;color:var(--oro);text-shadow:0 0 24px #ffb83d66}
+h1 small{display:block;font:italic 500 .34em 'Cormorant Garamond',Georgia,serif;color:var(--nieve)}
+p{margin:0;font-size:1.25rem}
+button{pointer-events:auto;font:600 1.2rem 'Cormorant Garamond',Georgia,serif;color:#fff;background:var(--baya);border:1px solid var(--oro);border-radius:40px;padding:12px 30px;cursor:pointer;margin-top:10px}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#velo{position:fixed;inset:0;display:none;place-items:center;background:#030b1ccc;padding:20px;z-index:2;overflow:auto}
+#velo.ver{display:grid}
+.quiero{text-align:center;font:400 2.3rem 'Great Vibes',cursive!important;color:var(--baya)}
+article{background:radial-gradient(circle at top,#fffdf8,#fbeee4);color:#4a2430;max-width:430px;padding:28px 26px;border-radius:18px;border:2px solid #d9a94e;outline:1px solid #d9a94e;outline-offset:-10px;box-shadow:0 0 50px #ffd58266;font-size:1.3rem;line-height:1.5;text-align:left;animation:abrir .6s ease-out}
+article h2{font:400 2.6rem 'Great Vibes',cursive;color:var(--baya);margin:0 0 8px}
+article p{margin:0 0 12px;font-size:inherit}
+.firma{text-align:right;font:400 2.2rem 'Great Vibes',cursive}
+@keyframes abrir{from{opacity:0;transform:translateY(30px) scale(.92)}}
+@media(prefers-reduced-motion:reduce){article{animation:none}}
+
+/* botón de música en la esquina */
+#musica{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:1;width:56px;height:56px;margin:0;padding:0;border-radius:50%;background:#4a1535cc;border:1px solid #ff9fc4aa;display:flex;justify-content:center;align-items:flex-end;gap:4px;padding-bottom:17px}
+#musica i{width:4px;border-radius:2px;background:#ffb6d2}
+#musica i:nth-child(1){height:6px}
+#musica i:nth-child(2){height:14px}
+#musica i:nth-child(3){height:22px}
+#musica.sonando i{animation:barra .7s ease-in-out infinite alternate}
+#musica.sonando i:nth-child(2){animation-delay:.2s}
+#musica.sonando i:nth-child(3){animation-delay:.4s}
+@keyframes barra{to{height:5px}}
+@media(prefers-reduced-motion:reduce){#musica.sonando i{animation:none}}
