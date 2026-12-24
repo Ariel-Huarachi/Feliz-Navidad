@@ -1,5 +1,5 @@
 const c=document.getElementById('c'),x=c.getContext('2d');
-const calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calma=false; // animación siempre activa
 const colores=['#ffd582','#ff5c73','#7fe0b0','#8fc7ff','#ffffff'];
 let W,H,arbol=[],nieve=[],chispas=[],inicio=performance.now();
 const azar=(a,b)=>a+Math.random()*(b-a);

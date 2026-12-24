@@ -18,7 +18,6 @@ article h2{font:400 2.6rem 'Great Vibes',cursive;color:var(--baya);margin:0 0 8p
 article p{margin:0 0 12px;font-size:inherit}
 .firma{text-align:right;font:400 2.2rem 'Great Vibes',cursive}
 @keyframes abrir{from{opacity:0;transform:translateY(30px) scale(.92)}}
-@media(prefers-reduced-motion:reduce){article{animation:none}}
 
 /* botón de música en la esquina */
 #musica{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:1;width:56px;height:56px;margin:0;padding:0;border-radius:50%;background:#4a1535cc;border:1px solid #ff9fc4aa;display:flex;justify-content:center;align-items:flex-end;gap:4px;padding-bottom:17px}
@@ -30,4 +29,3 @@ article p{margin:0 0 12px;font-size:inherit}
 #musica.sonando i:nth-child(2){animation-delay:.2s}
 #musica.sonando i:nth-child(3){animation-delay:.4s}
 @keyframes barra{to{height:5px}}
-@media(prefers-reduced-motion:reduce){#musica.sonando i{animation:none}}
